@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agrega: anúncios a partir de uma foto</title>
+<meta name="description" content="Plano do Agrega: a pessoa manda a foto, a IA monta o anúncio, refaz as fotos, faz o vídeo e sincroniza o estoque.">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1c1b19;--mut:#6b675f;--line:#e6e2d9;--acc:#0f766e;--acc2:#e8f3f1;--warn:#9a5b00;--warnbg:#fff4de}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1d1c19;--ink:#f1eee7;--mut:#a29d92;--line:#33312c;--acc:#4fd1c0;--acc2:#16302d;--warn:#f0b35a;--warnbg:#33260f}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top{padding:56px 0 32px}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:600;font-size:13px;padding:4px 10px;border-radius:99px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:14px 0 12px}
+h2{font-size:1.6rem;margin:0 0 6px}
+h3{font-size:1.1rem;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:1.15rem;color:var(--mut);max-width:680px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--acc2);color:var(--acc)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--mut);margin-bottom:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card.hl{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.price{font-size:1.9rem;font-weight:700}
+.price small{font-size:.9rem;font-weight:400;color:var(--mut)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
+.steps li:before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:8px}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.phase header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+.badge.w{background:var(--warnbg);color:var(--warn)}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols h4{margin:8px 0 2px;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14.5px;margin:14px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"▾";transition:transform .2s;color:var(--mut)}
+details[open] summary:after{transform:rotate(180deg)}
+details .in{padding:0 18px 18px}
+.calc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+select,input{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.res{background:var(--acc2);border-radius:12px;padding:16px}
+.res b{font-size:1.8rem;color:var(--acc)}
+.chk li{list-style:none;margin-left:-20px}
+.chk li:before{content:"☐ ";color:var(--acc)}
+footer{padding:32px 0 60px;color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+@media (max-width:560px){header.top{padding-top:32px}section{padding:28px 0}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <span class="tag">Agrega · plano de produto · versão 1</span>
+  <h1>Você manda a foto.<br>O anúncio sai pronto.</h1>
+  <p class="lead">Agrega é uma ferramenta para quem vende no Mercado Livre, na Shopee e no TikTok Shop. A pessoa joga as fotos numa pasta do Google Drive, e a IA lê a foto, estuda a concorrência e cadastra um anúncio melhor. Depois refaz as fotos, faz o vídeo e mantém o estoque igual em todos os canais.</p>
+  <div class="note"><b>Esta página é um plano, não um produto no ar.</b> Preços de venda são sugestões. Preços de IA e de concorrentes vêm de buscas e das páginas dos próprios fornecedores em 01–02/12/2026, e mudam com frequência. Confirme antes de decidir.</div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#fases">Fases</a><a href="#funcoes">Funcionalidades</a><a href="#integracoes">Integrações</a><a href="#custos">Custos de IA</a><a href="#mercado">Mercado</a><a href="#precisa">O que precisamos</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="como">
+  <h2>Como funciona</h2>
+  <p class="sub">Do ponto de vista de quem vende: três passos e nenhum formulário.</p>
+  <ol class="steps">
+    <li><h3>Joga a foto na pasta</h3>Frente, lado, costas. Se quiser, põe um papelzinho ao lado com medida, material e cor.</li>
+    <li><h3>A IA lê e pesquisa</h3>Identifica o produto, lê o papelzinho, acha a categoria certa e olha os anúncios dos concorrentes.</li>
+    <li><h3>Escreve melhor que eles</h3>Título e descrição com foco em dor e desejo, nos limites e no estilo de cada plataforma.</li>
+    <li><h3>Cadastra</h3>O cliente aprova (ou deixa no automático) e o anúncio é criado na plataforma.</li>
+  </ol>
+</section>
+
+<section id="planos">
+  <h2>Planos</h2>
+  <p class="sub">Cada plano acrescenta uma camada. O agregador de estoque é um plano à parte: qualquer pessoa pode assinar, usando ou não nossos planos de anúncio. Todos são mensais e recorrentes, com 20% de desconto no anual.</p>
+  <div class="grid">
+    <div class="card"><span class="badge">Plano 1</span><h3>Texto</h3><div class="price">R$ 69<small>/mês</small></div>
+      <p>Só envia a foto e o anúncio é cadastrado.</p>
+      <ul><li>80 anúncios por mês</li><li>Leitura da foto e do papelzinho</li><li>Pesquisa de concorrentes</li><li>Título, descrição e atributos por plataforma</li><li>Checagem de regras (palavra proibida, limites)</li></ul>
+      <p style="margin-top:10px"><small>Custo de IA estimado: R$ 25 a 32/mês</small></p></div>
+    <div class="card hl"><span class="badge">Plano 2</span><h3>Foto</h3><div class="price">R$ 199<small>/mês</small></div>
+      <p>Tudo do Texto, e refaz as fotos.</p>
+      <ul><li>200 créditos de imagem por mês</li><li>Fundo e ambiente profissionais</li><li>Foto com modelo (homem ou mulher)</li><li>Mesma modelo em todos os anúncios da marca</li></ul>
+      <p style="margin-top:10px"><small>Custo de IA estimado: ~R$ 90/mês</small></p></div>
+    <div class="card"><span class="badge">Plano 3</span><h3>Vídeo</h3><div class="price">R$ 449<small>/mês</small></div>
+      <p>Tudo do Foto, e gera vídeo curto.</p>
+      <ul><li>300 créditos de imagem por mês</li><li>10 vídeos de 8 segundos</li><li>Formato para TikTok Shop e Reels</li></ul>
+      <p style="margin-top:10px"><small>Custo de IA estimado: R$ 165 a 190/mês</small></p></div>
+    <div class="card"><span class="badge w">Plano à parte</span><h3>Agregador de estoque</h3><div class="price">R$ 49 a 199<small>/mês</small></div>
+      <p>Vendeu em um canal, desconta em todos.</p>
+      <ul><li><b>Básico R$ 49:</b> Mercado Livre + Shopee, até 500 pedidos/mês</li><li><b>Pro R$ 99:</b> + TikTok Shop, até 2.000 pedidos/mês</li><li><b>Multi R$ 199:</b> até 5.000 pedidos/mês, várias contas</li></ul>
+      <p style="margin-top:10px"><small>Combo: 15% de desconto quando assina junto com um plano de anúncio.</small></p></div>
+  </div>
+  <p style="margin-top:14px"><b>Extras avulsos:</b> 100 créditos de imagem por R$ 59; 1 vídeo de 8 s por R$ 19; 50 anúncios de texto por R$ 29. <b>Teste grátis sugerido:</b> 5 anúncios de texto e 10 créditos de imagem.</p>
+  <p class="sub">1 crédito de imagem = 1 geração de qualidade média. Foto com modelo fixa conta 2 créditos.</p>
+</section>
+
+<section id="fases">
+  <h2>Fases</h2>
+  <p class="sub">A ordem importa: primeiro o que dá resultado com custo baixo, depois o que é caro ou depende de aprovação das plataformas.</p>
+
+  <div class="phase"><header><span class="badge">Fase 0</span><h3>Validar antes de construir</h3><span class="badge w">1 a 2 semanas</span></header>
+    <ul><li>Testar o texto com 10 produtos reais, lado a lado com o anúncio de um concorrente.</li><li>Conversar com 5 a 10 vendedores: quanto tempo gastam por anúncio e quanto pagariam.</li><li>Pedir as contas de desenvolvedor nas plataformas (a aprovação demora semanas, então começa já).</li><li>Fechar nome, preço do Texto e quais plataformas entram primeiro.</li></ul></div>
+
+  <div class="phase"><header><span class="badge">Fase 1</span><h3>Agrega Texto (primeiro produto)</h3></header>
+    <div class="cols"><div><h4>O que entrega</h4><ul><li>Conectar uma pasta do Google Drive do cliente</li><li>Detectar foto nova e agrupar as fotos do mesmo produto</li><li>Ler o papelzinho manuscrito da foto</li><li>Identificar produto e categoria</li><li>Pesquisar anúncios concorrentes</li><li>Escrever título, descrição e atributos</li><li>Checagem de regras por plataforma</li><li>Tela de revisão: aprovar, editar ou deixar no automático</li><li>Cadastrar no Mercado Livre (depois Shopee e TikTok Shop)</li><li>Cobrança recorrente e teste grátis</li></ul></div>
+    <div><h4>Depende de</h4><ul><li>Google Drive (API)</li><li>Mercado Livre (API, sem fila de aprovação conhecida)</li><li>Modelo de IA de texto com visão</li><li>Gateway de assinatura</li></ul><h4>Plano B se a API atrasar</h4><ul><li>Exportar o anúncio pronto (planilha ou copiar e colar)</li></ul></div></div></div>
+
+  <div class="phase"><header><span class="badge">Fase 2</span><h3>Agrega Foto</h3></header>
+    <ul><li>Fundo e ambiente por IA, com revisão do cliente</li><li>Foto com modelo e modelo fixa da marca (banco de modelos e cenários salvos)</li><li>Créditos por plano, avulso e controle de gasto</li><li>Subir as fotos novas direto no anúncio</li></ul></div>
+
+  <div class="phase"><header><span class="badge">Fase 3</span><h3>Agrega Vídeo</h3></header>
+    <ul><li>Vídeo curto (8 s) a partir das fotos do produto</li><li>Formatos para TikTok Shop e Reels</li><li>Limite mensal por plano, por ser a etapa mais cara</li></ul></div>
+
+  <div class="phase"><header><span class="badge">Fase 4</span><h3>Agregador de estoque (plano à parte)</h3></header>
+    <div class="cols"><div><h4>O que entrega</h4><ul><li>Cadastro central de produtos (um SKU para todos os canais)</li><li>Vincular o mesmo produto entre Mercado Livre, Shopee e TikTok Shop</li><li>Vendeu em um canal, desconta em todos (por aviso da plataforma + conferência periódica)</li><li>Estoque de segurança por canal</li><li>Alerta de divergência e de estoque baixo</li><li>Pausar anúncio quando zera, reativar quando volta</li><li>Histórico de cada ajuste</li><li>Importar catálogo e sincronizar com Bling, Tiny e UpSeller</li></ul></div>
+    <div><h4>Depende de</h4><ul><li>APIs de pedidos e estoque das três plataformas</li><li>Aprovação de parceiro na Shopee e no TikTok Shop</li><li>API do Bling (importação e sincronização)</li></ul><h4>Por que é à parte</h4><ul><li>Quem não usa nossos planos de anúncio também precisa de estoque</li><li>Nos concorrentes o estoque é barato ou grátis, então o preço tem que ser baixo</li></ul></div></div></div>
+
+  <div class="phase"><header><span class="badge">Fase 5</span><h3>Pedidos, etiquetas e nota fiscal</h3></header>
+    <ul><li>Importar pedidos, separação e conferência por código de barras, etiqueta de envio (Melhor Envio)</li><li>Nota fiscal de produto (NF-e) por serviço de emissão via API, em vez de construir a emissão do zero</li><li>Exportar XML para o contador</li></ul>
+    <p class="sub" style="margin:8px 0 0">Só entra se os clientes pedirem. Para quem já usa Bling, isso fica lá.</p></div>
+
+  <div class="phase"><header><span class="badge">Fase 6</span><h3>Extras</h3></header>
+    <ul><li>Assistente para operar estoque e anúncios por conversa</li><li>Calculadora de preço e margem com taxas de cada marketplace</li><li>Relatórios e curva ABC</li><li>Acesso por API e MCP para parceiros</li></ul></div>
+</section>
+
+<section id="funcoes">
+  <h2>Funcionalidades</h2>
+  <p class="sub">Tudo que o sistema terá, agrupado por área, com a fase em que entra.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Área</th><th>Funcionalidade</th><th>Fase</th></tr></thead>
+    <tbody>
+    <tr><td rowspan="6">Entrada</td><td>Conectar pasta do Google Drive</td><td>1</td></tr>
+    <tr><td>Agrupar fotos do mesmo produto (frente, lado, costas)</td><td>1</td></tr>
+    <tr><td>Ler papelzinho manuscrito (medida, material, cor)</td><td>1</td></tr>
+    <tr><td>Identificar produto e categoria por plataforma</td><td>1</td></tr>
+    <tr><td>Enviar foto por celular (alternativa ao Drive)</td><td>2</td></tr>
+    <tr><td>Importar catálogo existente (Bling, Tiny, UpSeller)</td><td>4</td></tr>
+    <tr><td rowspan="6">Anúncio</td><td>Pesquisar e comparar anúncios concorrentes</td><td>1</td></tr>
+    <tr><td>Título, descrição e atributos com foco em dor e desejo</td><td>1</td></tr>
+    <tr><td>Estilo e limites de cada plataforma</td><td>1</td></tr>
+    <tr><td>Checagem de palavra proibida e atributo obrigatório faltando</td><td>1</td></tr>
+    <tr><td>Revisão do cliente ou publicação automática</td><td>1</td></tr>
+    <tr><td>Cadastrar anúncio direto na plataforma</td><td>1 (ML), 4 (Shopee, TikTok)</td></tr>
+    <tr><td rowspan="5">Imagem e vídeo</td><td>Fundo e ambiente por IA</td><td>2</td></tr>
+    <tr><td>Foto com modelo e modelo fixa da marca</td><td>2</td></tr>
+    <tr><td>Banco de modelos e cenários salvos</td><td>2</td></tr>
+    <tr><td>Créditos por plano e controle de gasto</td><td>2</td></tr>
+    <tr><td>Vídeo curto para TikTok Shop e Reels</td><td>3</td></tr>
+    <tr><td rowspan="8">Estoque</td><td>Cadastro central, SKU único</td><td>4</td></tr>
+    <tr><td>Vincular o mesmo produto entre canais, kits e variações</td><td>4</td></tr>
+    <tr><td>Vendeu em um canal, desconta em todos</td><td>4</td></tr>
+    <tr><td>Estoque de segurança por canal</td><td>4</td></tr>
+    <tr><td>Alerta de divergência e estoque baixo</td><td>4</td></tr>
+    <tr><td>Pausar anúncio quando zera e reativar</td><td>4</td></tr>
+    <tr><td>Histórico de ajustes</td><td>4</td></tr>
+    <tr><td>Depósitos, entrada de mercadoria, curva ABC</td><td>5 a 6</td></tr>
+    <tr><td rowspan="4">Pedidos e nota</td><td>Importar pedidos dos marketplaces</td><td>5</td></tr>
+    <tr><td>Separação e etiqueta de envio</td><td>5</td></tr>
+    <tr><td>NF-e por serviço de emissão</td><td>5</td></tr>
+    <tr><td>XML e relatório para o contador</td><td>5</td></tr>
+    <tr><td rowspan="5">Conta e cobrança</td><td>Assinatura recorrente, planos e upgrade</td><td>1</td></tr>
+    <tr><td>Teste grátis e pacotes avulsos</td><td>1</td></tr>
+    <tr><td>Usuários e permissões</td><td>1</td></tr>
+    <tr><td>Painel de uso e de custo de crédito</td><td>2</td></tr>
+    <tr><td>Suporte por WhatsApp</td><td>1</td></tr>
+    </tbody></table></div>
+  <p class="sub" style="margin-top:12px">Não faremos: conta digital, ponto de venda, loja virtual própria, frete próprio, nota de serviço, SPED.</p>
+</section>
+
+<section id="integracoes">
+  <h2>Integrações: API, aprovação ou navegador</h2>
+  <p class="sub">O que cada conexão exige, e se dá para fazer pelo navegador do cliente.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Integração</th><th>Como conectar</th><th>Precisa de aprovação?</th><th>Por navegador do cliente?</th><th>Fase</th></tr></thead>
+    <tbody>
+    <tr><td><b>Google Drive</b></td><td>API oficial, cliente autoriza (OAuth). Avisos de arquivo novo por webhook em endereço HTTPS; o canal expira e precisa ser renovado. Dá também para consultar de tempos em tempos.</td><td>Possivelmente, se pedirmos acesso amplo a arquivos. Confirmar o menor acesso possível.</td><td>Não precisa</td><td>1</td></tr>
+    <tr><td><b>Mercado Livre</b></td><td>API oficial para criar e alterar anúncio, ler categorias e atributos obrigatórios, pausar e fechar. Usa token de acesso do vendedor.</td><td>Registrar um aplicativo. Atenção: o "condition" vai virar "item_condition" e há o novo fluxo "User Products".</td><td>Só como plano B</td><td>1, 4</td></tr>
+    <tr><td><b>Shopee</b></td><td>Open Platform. Cadastro como parceiro de software (ISV).</td><td>Sim. Uma fonte secundária cita: endereço HTTPS no ar, conta de teste para o avaliador e envio do perfil para aprovação. Regras do Brasil a confirmar.</td><td>Só como plano B</td><td>4</td></tr>
+    <tr><td><b>TikTok Shop</b></td><td>Partner Center, API para produto, estoque, pedido e logística.</td><td>Sim, deve haver análise do app e autorização do vendedor. Não consegui confirmar os requisitos.</td><td>Só como plano B</td><td>4</td></tr>
+    <tr><td><b>Bling</b></td><td>API v3, OAuth 2.0, aplicativo registrado no portal de desenvolvedores.</td><td>Registro do aplicativo. Alguns endpoints da v2 podem não existir na v3.</td><td>Não precisa</td><td>4</td></tr>
+    <tr><td><b>Tiny / Olist, UpSeller</b></td><td>Não verifiquei a API. Sem API aberta, importar por planilha.</td><td>A confirmar</td><td>—</td><td>4</td></tr>
+    <tr><td><b>IA de texto, imagem e vídeo</b></td><td>APIs dos fornecedores (veja a seção de custos). Troca de modelo sem mudar o produto.</td><td>Só cadastro e cartão</td><td>Não</td><td>1 a 3</td></tr>
+    <tr><td><b>Nota fiscal (NF-e)</b></td><td>Serviço de emissão por API (Focus NFe, NFe.io, PlugNotas), com o certificado do cliente.</td><td>Contrato com o serviço</td><td>Não</td><td>5</td></tr>
+    <tr><td><b>Etiqueta e frete</b></td><td>Melhor Envio, via API.</td><td>A confirmar</td><td>Não</td><td>5</td></tr>
+    <tr><td><b>Cobrança recorrente</b></td><td>Gateway de assinatura com Pix e cartão. Não pesquisei qual (Asaas, Stripe, Mercado Pago são candidatos).</td><td>Cadastro da empresa</td><td>Não</td><td>1</td></tr>
+    </tbody></table></div>
+
+  <h3 style="margin-top:20px">Dá para fazer pelo navegador do cliente?</h3>
+  <p>Tecnicamente sim, de dois jeitos: uma extensão de Chrome que age dentro da sessão do cliente, ou um navegador na nuvem em que ele faz o login. Eu usaria só como <b>plano B</b>, por três motivos:</p>
+  <ul>
+    <li>As plataformas podem tratar automação como violação dos termos e bloquear a conta do vendedor. Eu não verifiquei os termos de cada uma, e isso precisa ser lido antes.</li>
+    <li>Quebra sempre que a tela muda.</li>
+    <li>Guardar a sessão logada do cliente é um risco de segurança grande para nós.</li>
+  </ul>
+  <p>Onde a API cobre (Mercado Livre, Shopee, TikTok Shop e Bling), usamos a API. O navegador serve para protótipo e demonstração, ou para um recurso pontual que a API não tem.</p>
+  <p class="note"><b>Pesquisar concorrentes</b> também precisa de uma fonte de dados. A busca pública das plataformas pode ter limites. Falta confirmar o que a API permite ler de anúncios de terceiros.</p>
+</section>
+
+<section id="custos">
+  <h2>Custos de IA por anúncio</h2>
+  <p class="sub">Simule com a calculadora e abra as listas de preços pesquisados. Preços em dólar por modelo; o câmbio é editável.</p>
+
+  <div class="card" id="calc">
+    <div class="calc">
+      <div><label for="fx">Câmbio (R$ por US$)</label><input id="fx" type="number" step="0.05" value="5.5"></div>
+      <div><label for="mt">IA de texto</label><select id="mt"></select></div>
+      <div><label for="mi">IA de imagem</label><select id="mi"></select></div>
+      <div><label for="ni">Imagens por anúncio</label><input id="ni" type="number" min="0" value="5"></div>
+      <div><label for="ti">Tentativas por imagem</label><input id="ti" type="number" min="1" step="0.5" value="2.5"></div>
+      <div><label for="mv">IA de vídeo</label><select id="mv"></select></div>
+      <div><label for="sv">Segundos de vídeo</label><input id="sv" type="number" min="0" value="8"></div>
+      <div><label for="tv">Tentativas por vídeo</label><input id="tv" type="number" min="1" step="0.5" value="1.5"></div>
+    </div>
+    <div class="res"><div>Custo de IA por anúncio</div><b id="total">—</b>
+      <div id="parts" style="margin-top:6px;color:var(--mut);font-size:14px"></div></div>
+    <p class="sub" style="margin:10px 0 0;font-size:14px">Texto: supõe 16 mil tokens de entrada (4 fotos e pesquisa) e 1,5 mil de saída. É suposição minha, ainda sem teste real. Cada tentativa de imagem e de vídeo é cobrada, aprovada ou não.</p>
+  </div>
+
+  <h3 style="margin:22px 0 8px">Custo por plano (câmbio R$ 5,50)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Plano</th><th class="n">Preço</th><th class="n">Custo de IA/mês</th><th class="n">Margem</th><th>Base do cálculo</th></tr></thead>
+    <tbody>
+    <tr><td>1 · Texto</td><td class="n">R$ 69</td><td class="n">R$ 25–32</td><td class="n">~55–60%</td><td>80 anúncios × R$ 0,30–0,40</td></tr>
+    <tr><td>2 · Foto</td><td class="n">R$ 199</td><td class="n">~R$ 90</td><td class="n">~55%</td><td>texto + 200 créditos × R$ 0,29</td></tr>
+    <tr><td>3 · Vídeo</td><td class="n">R$ 449</td><td class="n">R$ 165–190</td><td class="n">~58–63%</td><td>texto + 300 créditos + 10 vídeos × R$ 4,70–7,20</td></tr>
+    <tr><td>Agregador</td><td class="n">R$ 49–199</td><td class="n">R$ 5–15</td><td class="n">&gt;80%</td><td>servidor e chamadas de API</td></tr>
+    </tbody></table></div>
+  <p class="sub" style="margin-top:8px">Antes de imposto, taxa de pagamento, suporte e servidor. A nota fiscal, se entrar, soma o custo do serviço de emissão por cliente.</p>
+
+  <h3 style="margin:22px 0 8px">Preços de IA pesquisados</h3>
+  <details><summary>IA de texto e leitura de foto (por milhão de tokens)</summary><div class="in">
+    <div class="tw"><table><thead><tr><th>Modelo</th><th class="n">Entrada (US$)</th><th class="n">Saída (US$)</th><th>Observação</th></tr></thead><tbody>
+    <tr><td>Claude Haiku 5.5</td><td class="n">0,10</td><td class="n">0,50</td><td>Barato, bom para triagem</td></tr>
+    <tr><td>Claude Haiku 4.5</td><td class="n">1</td><td class="n">5</td><td>Fontes antigas</td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td class="n">2</td><td class="n">10</td><td>Uma fonte diz que é preço de lançamento e volta a 3 / 15 após 31/08/2026</td></tr>
+    <tr><td>Claude Sonnet 4.6</td><td class="n">3</td><td class="n">15</td><td>Referência estável</td></tr>
+    <tr><td>Claude Opus 5</td><td class="n">5</td><td class="n">25</td><td>Para tarefas difíceis</td></tr>
+    <tr><td>Gemini 2.5 Flash-Lite</td><td class="n">0,10</td><td class="n">0,40</td><td>O mais barato de um grande fornecedor, segundo fontes</td></tr>
+    <tr><td>OpenAI, faixa econômica</td><td class="n">0,20</td><td class="n">1,20</td><td>Nome do modelo varia entre as fontes</td></tr>
+    <tr><td>OpenAI, faixa alta</td><td class="n">10</td><td class="n">50</td><td>Nome do modelo varia entre as fontes</td></tr>
+    </tbody></table></div>
+    <p class="sub" style="margin-top:8px">As fontes divergem entre si. Não achei preço confiável de imagem como entrada; ela entra como tokens do modelo. Confirme nas páginas oficiais.</p>
+  </div></details>
+
+  <details><summary>IA de imagem (por imagem gerada, 1024×1024)</summary><div class="in">
+    <div class="tw"><table><thead><tr><th>Modelo</th><th class="n">Baixa</th><th class="n">Média</th><th class="n">Alta</th></tr></thead><tbody>
+    <tr><td>GPT Image 1 Mini</td><td class="n">US$ 0,005</td><td class="n">US$ 0,011</td><td class="n">US$ 0,036</td></tr>
+    <tr><td>GPT Image 1</td><td class="n">US$ 0,011</td><td class="n">US$ 0,042</td><td class="n">US$ 0,167</td></tr>
+    <tr><td>GPT Image 1.5</td><td class="n">US$ 0,009</td><td class="n">US$ 0,034</td><td class="n">US$ 0,133</td></tr>
+    <tr><td>GPT Image 2</td><td class="n">US$ 0,006</td><td class="n">US$ 0,053</td><td class="n">US$ 0,211</td></tr>
+    <tr><td>Gemini "Nano Banana Pro"</td><td class="n">—</td><td class="n">US$ 0,134 (1K–2K)</td><td class="n">US$ 0,24 (4K)</td></tr>
+    </tbody></table></div>
+    <p class="sub" style="margin:8px 0">Nano Banana Pro em lote (batch) custa cerca da metade. O Gemini tem modelo mais novo recomendado pelo Google para projetos novos.</p>
+    <h4 style="margin:12px 0 6px">Ferramentas prontas de foto de produto (assinatura mensal)</h4>
+    <ul><li>Pebblely: US$ 9 (30 imagens), US$ 19 (200), US$ 39 (500)</li><li>Claid.ai: US$ 15 (US$ 9 no anual), 125 gerações</li><li>Flair.ai: US$ 10 (Pro), US$ 35 (Pro+, 80 imagens)</li><li>Photoroom: US$ 13 (US$ 7,50 no anual)</li><li>Pixelcut: US$ 10 (US$ 8 no anual), 600 créditos</li></ul>
+  </div></details>
+
+  <details><summary>IA de vídeo (por segundo gerado)</summary><div class="in">
+    <div class="tw"><table><thead><tr><th>Modelo</th><th class="n">US$/segundo</th><th>Observação</th></tr></thead><tbody>
+    <tr><td>Veo (padrão, 720p–1080p)</td><td class="n">0,40</td><td>4K: 0,60</td></tr>
+    <tr><td>Veo Fast</td><td class="n">0,10</td><td>720p</td></tr>
+    <tr><td>Veo Lite</td><td class="n">0,05</td><td>720p</td></tr>
+    <tr><td>Gemini Omni Flash</td><td class="n">0,07</td><td>Sucessor do Veo 3.1, que foi desligado em 22/10/2026 (segundo uma fonte)</td></tr>
+    <tr><td>Kling 3.0</td><td class="n">0,084 a 0,14</td><td>Varia com resolução e áudio</td></tr>
+    <tr><td>Kling 4.0 (via Runway)</td><td class="n">0,157</td><td>Preço de terceiro, não confirmado</td></tr>
+    </tbody></table></div>
+    <p class="sub" style="margin-top:8px">Fontes divergem em modelo, resolução e se o áudio está incluído. É a faixa mais instável.</p>
+  </div></details>
+</section>
+
+<section id="mercado">
+  <h2>Mercado e concorrentes</h2>
+  <p class="sub">Preços das páginas oficiais, lidas em 01/12/2026.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Empresa</th><th>Preço</th><th>O que importa</th></tr></thead>
+    <tbody>
+    <tr><td>Bling (ERP)</td><td>R$ 60 · R$ 120 · R$ 650 · a partir de R$ 1.250/mês</td><td>Estoque e notas inclusos. Tem Agente de Anúncios e Agente de Imagens como extensão paga.</td></tr>
+    <tr><td>UpSeller (ERP)</td><td>Grátis · R$ 136–149 · R$ 350–383 · R$ 583 · R$ 1.325/mês</td><td>Estoque grátis. IA de título, descrição, atributos e fundo branco, com limite diário.</td></tr>
+    <tr><td>Magis5 (hub)</td><td>Só sob demonstração</td><td>Hub para 18 ou mais marketplaces.</td></tr>
+    <tr><td>Gestor Shop (ERP)</td><td>R$ 39 a R$ 587/mês</td><td>Mercado Livre, Shopee, TikTok Shop, Magalu e Shein.</td></tr>
+    <tr><td>Full E-commerce (hub)</td><td>R$ 250 · R$ 450/mês, mais taxa por venda</td><td>Cobra também por venda.</td></tr>
+    <tr><td>Ecomplace (hub)</td><td>R$ 149/mês ou R$ 249 vitalício</td><td>Só Mercado Livre e Shopee.</td></tr>
+    <tr><td>Tiny / Olist, Anymarket, Hub2b, Plugg.to, Base</td><td>Sem preço público que eu tenha confirmado</td><td>Há reclamações de estoque que não dá baixa e de suporte lento (Reclame Aqui).</td></tr>
+    </tbody></table></div>
+  <h3 style="margin-top:18px">O que isso diz</h3>
+  <ul><li>Estoque sincronizado já é barato ou grátis nos grandes. O agregador tem que ficar abaixo de R$ 60 e vender junto com anúncio.</li>
+  <li>Anúncio e imagem com IA estão começando nos grandes. A brecha é fazer melhor: ler o papelzinho, comparar com concorrente, modelo sempre igual e vídeo.</li>
+  <li>As dores que mais aparecem: perder tempo montando anúncio, fotos todas iguais, vender o que não tem e suporte que não responde.</li></ul>
+</section>
+
+<section id="precisa">
+  <h2>O que precisamos para começar</h2>
+  <ul class="chk">
+    <li>Conta de desenvolvedor no Mercado Livre e aplicativo registrado</li>
+    <li>Cadastro como parceiro na Shopee (Open Platform) e no TikTok Shop (Partner Center). Começar logo, a aprovação leva tempo</li>
+    <li>Domínio e endereço HTTPS para o aplicativo (exigido pelas plataformas e pelo webhook do Drive)</li>
+    <li>Projeto no Google Cloud com autorização OAuth para o Google Drive</li>
+    <li>Registro de aplicativo no portal do Bling, para importar catálogo</li>
+    <li>Chaves de API de IA de texto, imagem e vídeo, com limite de gasto configurado</li>
+    <li>Gateway de assinatura recorrente (Pix e cartão) e a empresa para recebê-lo</li>
+    <li>Contas de vendedor de teste em cada plataforma e 10 produtos reais para validar o texto</li>
+    <li>Leitura dos termos de cada plataforma sobre o que a API permite e o que é proibido</li>
+    <li>Decisões: nome definitivo, preço do plano Texto, e se o estoque é lançado junto ou depois</li>
+  </ul>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><b>Fontes:</b>
+  <a href="https://www.bling.com.br/planos-e-precos">Bling</a> ·
+  <a href="https://www.upseller.com/pt/pricing/">UpSeller</a> ·
+  <a href="https://magis5.com.br/planos-hub/">Magis5</a> ·
+  <a href="https://www.gestorshop.com.br/">Gestor Shop</a> ·
+  <a href="https://fullecommerce.com.br/precos">Full E-commerce</a> ·
+  <a href="https://ecomplace.site/">Ecomplace</a> ·
+  <a href="https://developers.mercadolivre.com.br/publicacao-de-produtos">API do Mercado Livre</a> ·
+  <a href="https://developers.google.com/workspace/drive/api/guides/push?hl=pt-br">Drive: notificações</a> ·
+  <a href="https://blog.bling.com.br/conheca-a-nova-versao-da-api-do-bling/">API do Bling</a> ·
+  <a href="https://developers.openai.com/api/docs/models/gpt-image-1">OpenAI Image</a> ·
+  <a href="https://magichour.ai/blog/nano-banana-pro-pricing">Nano Banana Pro</a> ·
+  <a href="https://invideo.io/blog/ai-video-model-pricing">Preços de vídeo IA</a> ·
+  <a href="https://reflektlab.ai/blog/claude-api-pricing/">Claude API</a> ·
+  <a href="https://focusnfe.com.br/preco">Focus NFe</a> ·
+  <a href="https://nfe.io/precos/emissao-nfe">NFe.io</a></p>
+  <p>Última atualização: 02/12/2026. Este documento é um plano e não promete resultado nem prazo.</p>
+</div></footer>
+
+<script>
+(function(){
+  var T=[["Claude Haiku 5.5",0.10,0.50],["Claude Haiku 4.5",1,5],["Claude Sonnet 5.5 (2 / 10)",2,10],["Claude Sonnet 4.6 (3 / 15)",3,15],["Gemini 2.5 Flash-Lite",0.10,0.40],["Claude Opus 5",5,25]];
+  var I=[["GPT Image 1 Mini, baixa",0.005],["GPT Image 2, baixa",0.006],["GPT Image 1.5, média",0.034],["GPT Image 2, média",0.053],["Nano Banana Pro 1K–2K",0.134],["GPT Image 2, alta",0.211]];
+  var V=[["Sem vídeo",0],["Veo Lite",0.05],["Gemini Omni Flash",0.07],["Veo Fast",0.10],["Kling 3.0 (médio)",0.11],["Veo padrão",0.40]];
+  function fill(id,arr,def){var s=document.getElementById(id);arr.forEach(function(a,i){var o=document.createElement("option");o.value=i;o.textContent=a[0];s.appendChild(o)});s.value=def;s.addEventListener("change",calc)}
+  fill("mt",T,3);fill("mi",I,3);fill("mv",V,2);
+  ["fx","ni","ti","sv","tv"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+  function n(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v}
+  function brl(x){return "R$ "+x.toFixed(2).replace(".",",")}
+  function calc(){
+    var fx=n("fx"),t=T[document.getElementById("mt").value],i=I[document.getElementById("mi").value],v=V[document.getElementById("mv").value];
+    var txt=(16000*t[1]+1500*t[2])/1e6*fx;
+    var img=n("ni")*n("ti")*i[1]*fx;
+    var vid=v[1]*n("sv")*n("tv")*fx;
+    document.getElementById("total").textContent=brl(txt+img+vid);
+    document.getElementById("parts").textContent="Texto "+brl(txt)+" · Imagens "+brl(img)+" · Vídeo "+brl(vid);
+  }
+  calc();
+})();
+</script>
+</body>
+</html>
