@@ -77,7 +77,7 @@ a{color:var(--acc)}
 </div></header>
 
 <nav><div class="wrap">
-  <a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#fases">Fases</a><a href="#funcoes">Funcionalidades</a><a href="#integracoes">Integrações</a><a href="#custos">Custos de IA</a><a href="#mercado">Mercado</a><a href="#precisa">O que precisamos</a>
+  <a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#fases">Fases</a><a href="#funcoes">Funcionalidades</a><a href="#integracoes">Integrações</a><a href="#apis">APIs</a><a href="#custos">Custos de IA</a><a href="#mercado">Mercado</a><a href="#precisa">O que precisamos</a>
 </div></nav>
 
 <main class="wrap">
@@ -127,7 +127,7 @@ a{color:var(--acc)}
 
   <div class="phase"><header><span class="badge">Fase 1</span><h3>Agrega Texto (primeiro produto)</h3></header>
     <div class="cols"><div><h4>O que entrega</h4><ul><li>Conectar uma pasta do Google Drive do cliente</li><li>Detectar foto nova e agrupar as fotos do mesmo produto</li><li>Ler o papelzinho manuscrito da foto</li><li>Identificar produto e categoria</li><li>Pesquisar anúncios concorrentes</li><li>Escrever título, descrição e atributos</li><li>Checagem de regras por plataforma</li><li>Tela de revisão: aprovar, editar ou deixar no automático</li><li>Cadastrar no Mercado Livre (depois Shopee e TikTok Shop)</li><li>Cobrança recorrente e teste grátis</li></ul></div>
-    <div><h4>Depende de</h4><ul><li>Google Drive (API)</li><li>Mercado Livre (API, sem fila de aprovação conhecida)</li><li>Modelo de IA de texto com visão</li><li>Gateway de assinatura</li></ul><h4>Plano B se a API atrasar</h4><ul><li>Exportar o anúncio pronto (planilha ou copiar e colar)</li></ul></div></div></div>
+    <div><h4>Depende de</h4><ul><li>Google Drive (API)</li><li>Mercado Livre (API, com formulário de acesso e até 10 dias de aprovação)</li><li>Modelo de IA de texto com visão</li><li>Gateway de assinatura</li></ul><h4>Plano B se a API atrasar</h4><ul><li>Exportar o anúncio pronto (planilha ou copiar e colar)</li></ul></div></div></div>
 
   <div class="phase"><header><span class="badge">Fase 2</span><h3>Agrega Foto</h3></header>
     <ul><li>Fundo e ambiente por IA, com revisão do cliente</li><li>Foto com modelo e modelo fixa da marca (banco de modelos e cenários salvos)</li><li>Créditos por plano, avulso e controle de gasto</li><li>Subir as fotos novas direto no anúncio</li></ul></div>
@@ -198,9 +198,9 @@ a{color:var(--acc)}
     <thead><tr><th>Integração</th><th>Como conectar</th><th>Precisa de aprovação?</th><th>Por navegador do cliente?</th><th>Fase</th></tr></thead>
     <tbody>
     <tr><td><b>Google Drive</b></td><td>API oficial, cliente autoriza (OAuth). Avisos de arquivo novo por webhook em endereço HTTPS; o canal expira e precisa ser renovado. Dá também para consultar de tempos em tempos.</td><td>Possivelmente, se pedirmos acesso amplo a arquivos. Confirmar o menor acesso possível.</td><td>Não precisa</td><td>1</td></tr>
-    <tr><td><b>Mercado Livre</b></td><td>API oficial para criar e alterar anúncio, ler categorias e atributos obrigatórios, pausar e fechar. Usa token de acesso do vendedor.</td><td>Registrar um aplicativo. Atenção: o "condition" vai virar "item_condition" e há o novo fluxo "User Products".</td><td>Só como plano B</td><td>1, 4</td></tr>
-    <tr><td><b>Shopee</b></td><td>Open Platform. Cadastro como parceiro de software (ISV).</td><td>Sim. Uma fonte secundária cita: endereço HTTPS no ar, conta de teste para o avaliador e envio do perfil para aprovação. Regras do Brasil a confirmar.</td><td>Só como plano B</td><td>4</td></tr>
-    <tr><td><b>TikTok Shop</b></td><td>Partner Center, API para produto, estoque, pedido e logística.</td><td>Sim, deve haver análise do app e autorização do vendedor. Não consegui confirmar os requisitos.</td><td>Só como plano B</td><td>4</td></tr>
+    <tr><td><b>Mercado Livre</b></td><td>API oficial para criar e alterar anúncio, ler categorias e atributos obrigatórios, pausar e fechar. Usa token de acesso do vendedor.</td><td>Registrar um aplicativo. Atenção: o "condition" vai virar "item_condition" e há o novo fluxo "User Products".</td><td>Descartado</td><td>1, 4</td></tr>
+    <tr><td><b>Shopee</b></td><td>Open Platform. Cadastro como parceiro de software (ISV).</td><td>Sim. Uma fonte secundária cita: endereço HTTPS no ar, conta de teste para o avaliador e envio do perfil para aprovação. Regras do Brasil a confirmar.</td><td>Descartado</td><td>4</td></tr>
+    <tr><td><b>TikTok Shop</b></td><td>Partner Center, API para produto, estoque, pedido e logística.</td><td>Sim, deve haver análise do app e autorização do vendedor. Não consegui confirmar os requisitos.</td><td>Descartado</td><td>4</td></tr>
     <tr><td><b>Bling</b></td><td>API v3, OAuth 2.0, aplicativo registrado no portal de desenvolvedores.</td><td>Registro do aplicativo. Alguns endpoints da v2 podem não existir na v3.</td><td>Não precisa</td><td>4</td></tr>
     <tr><td><b>Tiny / Olist, UpSeller</b></td><td>Não verifiquei a API. Sem API aberta, importar por planilha.</td><td>A confirmar</td><td>—</td><td>4</td></tr>
     <tr><td><b>IA de texto, imagem e vídeo</b></td><td>APIs dos fornecedores (veja a seção de custos). Troca de modelo sem mudar o produto.</td><td>Só cadastro e cartão</td><td>Não</td><td>1 a 3</td></tr>
@@ -210,14 +210,39 @@ a{color:var(--acc)}
     </tbody></table></div>
 
   <h3 style="margin-top:20px">Dá para fazer pelo navegador do cliente?</h3>
-  <p>Tecnicamente sim, de dois jeitos: uma extensão de Chrome que age dentro da sessão do cliente, ou um navegador na nuvem em que ele faz o login. Eu usaria só como <b>plano B</b>, por três motivos:</p>
+  <p><b>Decisão: descartado.</b> Tecnicamente seria possível, de dois jeitos: uma extensão de Chrome que age dentro da sessão do cliente, ou um navegador na nuvem em que ele faz o login. Ficamos só com as APIs oficiais, por estes motivos:</p>
   <ul>
     <li>As plataformas podem tratar automação como violação dos termos e bloquear a conta do vendedor. Eu não verifiquei os termos de cada uma, e isso precisa ser lido antes.</li>
     <li>Quebra sempre que a tela muda.</li>
     <li>Guardar a sessão logada do cliente é um risco de segurança grande para nós.</li>
+    <li>Custo estimado de cerca de R$ 6 por anúncio, por plataforma, só em IA para olhar a tela (estimativa, sem teste real).</li>
   </ul>
-  <p>Onde a API cobre (Mercado Livre, Shopee, TikTok Shop e Bling), usamos a API. O navegador serve para protótipo e demonstração, ou para um recurso pontual que a API não tem.</p>
-  <p class="note"><b>Pesquisar concorrentes</b> também precisa de uma fonte de dados. A busca pública das plataformas pode ter limites. Falta confirmar o que a API permite ler de anúncios de terceiros.</p>
+  <p class="note"><b>Pesquisar concorrentes</b> precisa de uma fonte de dados, e a busca pública do Mercado Livre deu acesso negado em teste. Veja a seção de APIs.</p>
+</section>
+
+<section id="apis">
+  <h2>APIs oficiais: cadastro, prazo e dificuldade</h2>
+  <p class="sub">Pesquisado nas documentações oficiais em 02/12/2026. Prazos de aprovação são os publicados pelas plataformas; prazos de desenvolvimento são estimativa nossa.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Integração</th><th>Dificuldade</th><th>Aprovação</th><th>Desenvolvimento</th><th>Pontos de atenção</th></tr></thead>
+    <tbody>
+    <tr><td><b>Mercado Livre</b></td><td>4/5</td><td>Formulário e até 10 dias</td><td>5 a 7 semanas</td><td>Token de acesso de 6 h; renovação de uso único. Novo modelo "User Products" (nome de família no lugar do título; cada variação é um item). Aviso por webhook precisa responder em 500 ms.</td></tr>
+    <tr><td><b>Shopee</b></td><td>3,5/5</td><td>Parceiro de software (ISV): 10 dias úteis, mais 24 h de Go Live</td><td>4 a 6 semanas</td><td>Exige empresa registrada, produto no ar em HTTPS e login de teste. Conta de pessoa física fechada para o Brasil.</td></tr>
+    <tr><td><b>TikTok Shop</b></td><td>3,5/5 técnica, 4/5 burocracia</td><td>Registro ~5 dias úteis, análise do app 7 a 10 dias úteis, segurança ~2 semanas</td><td>3 a 5 semanas</td><td>Brasil está na lista de regiões da API, mas não confirmamos que desenvolvedor brasileiro é aprovado hoje. Produto criado passa por auditoria.</td></tr>
+    <tr><td><b>Google Drive</b></td><td>2/5 a 4/5</td><td>Acesso simples a arquivos escolhidos: nenhuma. Acesso amplo de leitura: verificação do Google e auditoria de segurança, várias semanas</td><td>1 a 2 semanas</td><td>Precisa testar se escolher uma pasta dá acesso às fotos dentro dela.</td></tr>
+    <tr><td><b>Bling</b></td><td>3/5</td><td>Registro do app; aprovação de app público não confirmada</td><td>2 a 3 semanas</td><td>3 requisições por segundo por conta de cliente; token de renovação de 30 dias.</td></tr>
+    <tr><td><b>Melhor Envio</b></td><td>2/5</td><td>Nenhuma. API gratuita</td><td>1 a 2 semanas</td><td>Conta de produção é de pessoa física.</td></tr>
+    <tr><td><b>Cobrança (Asaas)</b></td><td>2/5</td><td>Aprovação de conta, prazo não confirmado</td><td>1 a 2 semanas</td><td>Assinatura e webhooks nativos; aceita pessoa física e MEI.</td></tr>
+    </tbody></table></div>
+
+  <h3 style="margin-top:20px">Achados que mudam o plano</h3>
+  <ul>
+    <li><b>Pesquisar concorrentes no Mercado Livre não é confiável.</b> Em teste de 02/12/2026, a busca pública e o anúncio de outro vendedor deram acesso negado (403), e os termos proíbem coletar esses dados. Precisamos de outra fonte para a comparação, ou o texto se apoia no produto e no que o vendedor já tem.</li>
+    <li><b>Empresa (CNPJ) é o primeiro passo.</b> A Shopee exige empresa registrada e o Mercado Livre recomenda.</li>
+    <li><b>A Shopee pede o produto já funcionando.</b> Antes da aprovação precisamos de um aplicativo mínimo no ar, com login de teste.</li>
+    <li><b>As esperas de aprovação são o que mais demora.</b> Por isso os pedidos saem todos juntos, e a gente desenvolve enquanto aguarda.</li>
+  </ul>
+  <p class="sub">Os relatórios completos, com link oficial para cada afirmação, ficam com o time do projeto.</p>
 </section>
 
 <section id="custos">
