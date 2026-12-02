@@ -9,169 +9,283 @@
 <meta property="og:title" content="Agrega Fundador: 10 vagas, plano de anúncios por 12 meses">
 <meta property="og:description" content="Mande a foto, a IA monta o anúncio. Entre na primeira turma, trave o preço e receba tudo antes.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf7;--card:#fff;--ink:#1c1b19;--mut:#6b675f;--line:#e6e2d9;--acc:#0f766e;--acc2:#e8f3f1;--warn:#9a5b00;--warnbg:#fff4de}
-@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1d1c19;--ink:#f1eee7;--mut:#a29d92;--line:#33312c;--acc:#4fd1c0;--acc2:#16302d;--warn:#f0b35a;--warnbg:#33260f}}
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --sunk:#efebe2; --ink:#1a1814; --ink2:#55514a; --line:#e2ddd1;
+  --acc:#0a6a5d; --acc-ink:#ffffff; --acc-soft:#e1efeb;
+  --hot:#a34b00; --hot-soft:#fbe9d3;
+  --dark:#16241f; --dark-ink:#f3efe6; --dark-ink2:#b7c2bc; --dark-line:#2d403a;
+  --post:#fff2a8; --post-ink:#3b3410;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(26,24,20,.06),0 8px 24px rgba(26,24,20,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12110f; --surface:#1b1a17; --sunk:#201f1b; --ink:#f3efe6; --ink2:#aaa59a; --line:#302e29;
+  --acc:#4fcdb9; --acc-ink:#07211c; --acc-soft:#14312c;
+  --hot:#f0a65a; --hot-soft:#33240f;
+  --dark:#0d1a16; --dark-ink:#f3efe6; --dark-ink2:#a9b6af; --dark-line:#25372f;
+  --post:#e9d96a; --post-ink:#2b2608;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header.top{padding:56px 0 32px}
-.tag{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:600;font-size:13px;padding:4px 10px;border-radius:99px}
-h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:14px 0 12px}
-h2{font-size:1.6rem;margin:0 0 6px}
-h3{font-size:1.1rem;margin:0 0 6px}
-p{margin:0 0 12px}
-.lead{font-size:1.15rem;color:var(--mut);max-width:680px}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
-nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
-nav a:hover{background:var(--acc2);color:var(--acc)}
-section{padding:40px 0;border-bottom:1px solid var(--line)}
-.sub{color:var(--mut);margin-bottom:20px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card.hl{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
-.price{font-size:1.9rem;font-weight:700}
-.price small{font-size:.9rem;font-weight:400;color:var(--mut)}
-ul{margin:8px 0 0;padding-left:20px}
-li{margin:3px 0}
-.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0}
-.steps li:before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:8px}
-.phase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-.phase header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
-.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--acc2);color:var(--acc)}
-.badge.w{background:var(--warnbg);color:var(--warn)}
-.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.cols h4{margin:8px 0 2px;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:var(--bg)}
-tr:last-child td{border-bottom:0}
-td.n,th.n{text-align:right;white-space:nowrap}
-.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14.5px;margin:14px 0}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
-summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.75rem,8vw,4.5rem);line-height:1.02}
+h2{font-size:clamp(2rem,5vw,3rem);line-height:1.08}
+h3{font-size:1.5rem;line-height:1.2}
+p{margin:0}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.mut{color:var(--ink2)}
+
+/* barra */
+.bar{padding:20px 0}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:400 1.75rem/1 var(--serif);text-decoration:none}
+.pill{font:600 12px/1 var(--sans);letter-spacing:.04em;color:var(--hot);background:var(--hot-soft);padding:8px 12px;border-radius:99px}
+
+/* hero */
+.hero{padding:48px 0 96px}
+.hero .wrap{display:grid;gap:48px;grid-template-columns:1fr;align-items:center}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero .sub{font-size:1.125rem;color:var(--ink2);max-width:34rem;margin:24px 0 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--acc-ink);font:600 16px/1 var(--sans);padding:16px 24px;border-radius:12px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{margin-top:32px;font-size:14px;color:var(--ink2);max-width:34rem;padding-left:16px;border-left:2px solid var(--hot)}
+.trust b{color:var(--ink)}
+
+/* mock */
+.mock{position:relative;padding:8px}
+.mock .cap{font-size:12px;color:var(--ink2);margin-top:16px}
+.post{position:absolute;left:-4px;top:-14px;width:150px;background:var(--post);color:var(--post-ink);padding:16px 14px 18px;transform:rotate(-4deg);box-shadow:var(--shadow);font:italic 1.2rem/1.25 var(--serif);z-index:2}
+.listing{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:80px 24px 24px;margin-top:32px}
+.listing .tag{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;display:block;padding-left:0}
+.listing .t{font:600 17px/1.35 var(--sans);margin-bottom:16px}
+.listing ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--ink2);display:grid;gap:8px}
+.listing li{padding-left:20px;position:relative}
+.listing li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 12px/1 var(--sans);background:var(--sunk);padding:8px 10px;border-radius:8px;color:var(--ink2)}
+
+/* seções */
+section{padding:96px 0}
+.head{max-width:40rem;margin-bottom:48px}
+.head h2{margin:12px 0 16px}
+.head p{color:var(--ink2);font-size:1.125rem}
+.band{background:var(--sunk)}
+
+.cols3{display:grid;gap:32px;grid-template-columns:1fr}
+.col{border-top:1px solid var(--ink);padding-top:24px}
+.col .n{font:400 3rem/1 var(--serif);color:var(--acc);margin-bottom:16px}
+.col h3{margin-bottom:8px}
+.col p{color:var(--ink2)}
+
+/* pacotes */
+.pack{display:grid;gap:24px;grid-template-columns:1fr}
+.p{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px 24px}
+.p.dk{background:var(--dark);border-color:var(--dark);color:var(--dark-ink)}
+.p .lab{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:16px;display:flex;justify-content:space-between;gap:8px}
+.p.dk .lab{color:#7fe0cf}
+.p .lab span{color:var(--hot);letter-spacing:.04em;text-transform:none}
+.p.dk .lab span{color:#f0b46f}
+.price{font:400 4rem/1 var(--serif)}
+.price small{font:400 15px/1 var(--sans);color:var(--ink2);margin-left:8px}
+.p.dk .price small{color:var(--dark-ink2)}
+.p ul{list-style:none;margin:32px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:16px}
+.p.dk ul{border-color:var(--dark-line)}
+.p li{padding-left:28px;position:relative;line-height:1.5}
+.p li:before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--acc-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='%230a6a5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.p.dk li:before{background-color:#1f3a33}
+.p li b{font-weight:600}
+.p li small{display:block;color:var(--ink2);font-size:14px}
+.p.dk li small{color:var(--dark-ink2)}
+.foot{font-size:14px;color:var(--ink2);margin-top:24px}
+
+/* datas */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:44rem}
+.tl li{display:grid;grid-template-columns:1fr;gap:4px;padding:24px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .d{font:400 1.5rem/1.2 var(--serif);color:var(--acc)}
+.tl .w{font-weight:500}
+.tl .x{color:var(--ink2);font-size:15px}
+
+/* teste */
+.test{display:grid;gap:32px;grid-template-columns:1fr;align-items:center}
+.big5{font:400 clamp(6rem,22vw,10rem)/.8 var(--serif);color:var(--acc)}
+
+/* faq */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:24px 0;font:500 18px/1.4 var(--sans);display:flex;justify-content:space-between;gap:16px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"▾";transition:transform .2s;color:var(--mut)}
-details[open] summary:after{transform:rotate(180deg)}
-details .in{padding:0 18px 18px}
-.calc{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
-label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
-select,input{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
-.res{background:var(--acc2);border-radius:12px;padding:16px}
-.res b{font-size:1.8rem;color:var(--acc)}
-.chk li{list-style:none;margin-left:-20px}
-.chk li:before{content:"☐ ";color:var(--acc)}
-footer{padding:32px 0 60px;color:var(--mut);font-size:14px}
-a{color:var(--acc)}
-@media (max-width:560px){header.top{padding-top:32px}section{padding:28px 0}}
-</style>
-<style>
-.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px;margin-top:10px}
-.btn.o{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.big{font-size:2.2rem;font-weight:800;line-height:1}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.vagas{display:inline-block;font-weight:700;color:var(--warn);background:var(--warnbg);padding:4px 10px;border-radius:99px;font-size:13px}
+summary:after{content:"+";font:300 28px/1 var(--sans);color:var(--ink2);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details .in{padding:0 0 24px;color:var(--ink2);max-width:40rem}
+.faq{max-width:44rem}
+
+/* reservar */
+.res{background:var(--dark);color:var(--dark-ink);border-radius:28px;padding:48px 24px;margin:0 0 96px}
+.res h2{margin:12px 0 24px}
+.res .eyebrow{color:#7fe0cf}
+.res p{color:var(--dark-ink2);font-size:1.125rem;max-width:36rem}
+.res p+p{margin-top:16px}
+.res b{color:var(--dark-ink)}
+.res .big{display:inline-block;margin-top:32px;font:600 13px/1 var(--sans);letter-spacing:.04em;color:#f0b46f;background:rgba(240,180,111,.12);padding:10px 14px;border-radius:99px}
+
+footer{padding:0 0 48px;font-size:14px;color:var(--ink2)}
+
+@media (min-width:760px){
+  .wrap{padding:0 40px}
+  .hero{padding:72px 0 120px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:64px}
+  section{padding:120px 0}
+  .cols3{grid-template-columns:repeat(3,1fr);gap:40px}
+  .pack{grid-template-columns:1fr 1fr;gap:32px}
+  .p{padding:40px 36px}
+  .tl li{grid-template-columns:200px 1fr;gap:32px;align-items:baseline}
+  .test{grid-template-columns:auto 1fr;gap:64px}
+  .res{padding:72px 64px}
+  .post{left:-28px;width:170px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="top"><div class="wrap">
-  <span class="tag">Agrega · Turma 1 de Fundadores</span>
-  <h1>Entre antes de todo mundo.<br>Trave o preço por 12 meses.</h1>
-  <p class="lead">Agrega transforma a foto do seu produto em anúncio pronto para Mercado Livre, Shopee e TikTok Shop. Os 10 primeiros vendedores entram como Fundadores: usam o plano de anúncios por um ano, pagam menos nos próximos planos e recebem cada novidade antes de todos.</p>
-  <div class="cta"><a class="btn" href="#reservar">Como reservar</a><a class="btn o" href="#pacotes">Ver os pacotes</a></div>
-  <div class="note"><b>O Agrega ainda não está no ar.</b> O plano de anúncios será liberado até <b>15 de janeiro de 2027</b>. Se não estiver funcionando em até 45 dias depois dessa data, você recebe o valor de volta, inteiro.</div>
+<div class="bar"><div class="wrap">
+  <a class="logo" href="#">Agrega</a>
+  <span class="pill">Turma 1 · 10 vagas</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Convite para 10 vendedores</span>
+    <h1 style="margin-top:16px">Você manda a foto.<br><em>O anúncio sai pronto.</em></h1>
+    <p class="sub">Foto do produto entra, anúncio pronto sai, para Mercado Livre, Shopee e TikTok Shop. Você é um dos 10 vendedores convidados a entrar antes do lançamento: 12 meses de uso, até 80 anúncios por mês, num pagamento só.</p>
+    <div class="ctas"><a class="btn" href="#reservar">Quero uma vaga</a><a class="btn ghost" href="#pacotes">Ver o que cada pacote inclui</a></div>
+    <p class="trust"><b>O Agrega ainda não está no ar.</b> Você entra antes de ele existir, e por isso a regra é clara: o plano de anúncios começa a funcionar até 15 de janeiro de 2027. Se passar de 45 dias depois dessa data e não estiver funcionando, devolvemos o valor total.</p>
+  </div>
+
+  <div class="mock" aria-hidden="true">
+    <div class="post">Copo térmico<br>500 ml<br>inox preto</div>
+    <div class="listing">
+      <span class="tag">Anúncio gerado</span>
+      <div class="t">Copo Térmico Inox 500 ml Preto com Tampa Antivazamento</div>
+      <ul>
+        <li>Título e descrição escritos para o Mercado Livre</li>
+        <li>Medida e material lidos do seu post-it</li>
+        <li>Atributos obrigatórios da categoria preenchidos</li>
+      </ul>
+      <div class="chips"><span class="chip">Mercado Livre</span><span class="chip">Shopee</span><span class="chip">TikTok Shop</span></div>
+    </div>
+    <p class="cap">Exemplo ilustrativo do formato.</p>
+  </div>
 </div></header>
 
-<nav><div class="wrap">
-  <a href="#dor">O problema</a><a href="#como">Como funciona</a><a href="#pacotes">Pacotes</a><a href="#datas">Quando chega</a><a href="#teste">Teste grátis</a><a href="#duvidas">Dúvidas</a><a href="#reservar">Reservar</a>
-</div></nav>
-
-<section id="dor">
-  <h2>Anunciar dá trabalho. E sai igual ao de todo mundo.</h2>
-  <p class="sub">Você conhece isso.</p>
-  <div class="grid">
-    <div class="card"><h3>Horas por anúncio</h3>Pesquisar categoria, olhar concorrente, escrever título e descrição, para cada plataforma.</div>
-    <div class="card"><h3>Foto e texto iguais</h3>A IA que já vem nas plataformas gera o mesmo padrão para todo mundo. O seu produto some no meio.</div>
-    <div class="card"><h3>Regras diferentes em cada canal</h3>Tamanho de título, atributos obrigatórios, palavras proibidas. Errou, o anúncio é reprovado.</div>
+<section class="band" id="dor"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">O problema</span>
+    <h2>Cada anúncio toma horas e ainda sai igual ao do vizinho.</h2>
   </div>
-</section>
+  <div class="cols3">
+    <div class="col"><div class="n">1</div><h3>Horas por anúncio</h3><p>Pesquisar categoria, olhar concorrente, escrever título e descrição, para cada plataforma.</p></div>
+    <div class="col"><div class="n">2</div><h3>Foto e texto iguais</h3><p>A IA que já vem nas plataformas gera o mesmo padrão para todo mundo. O seu produto some no meio.</p></div>
+    <div class="col"><div class="n">3</div><h3>Regras diferentes em cada canal</h3><p>Tamanho de título, atributos obrigatórios, palavras proibidas. Errou, o anúncio é reprovado.</p></div>
+  </div>
+</div></section>
 
-<section id="como">
-  <h2>Como funciona</h2>
-  <p class="sub">Você não digita descrição, não pesquisa categoria e não escreve título.</p>
-  <ol class="steps">
-    <li><h3>Mande a foto</h3>Frente, lado e costas. Escreva medida, material e cor num post-it e cole ao lado do produto: a IA lê a letra.</li>
-    <li><h3>A IA estuda a concorrência</h3>Vê como os outros anunciam o mesmo produto e escreve um título e uma descrição melhores.</li>
-    <li><h3>Anúncio pronto por plataforma</h3>Cada canal com o formato e os limites dele, pronto para copiar e colar.</li>
-  </ol>
-</section>
+<section id="como"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Você só tira a foto. O resto o Agrega faz.</h2>
+  </div>
+  <div class="cols3">
+    <div class="col"><div class="n">1</div><h3>Mande a foto</h3><p>Frente, lado e costas. Cole um post-it com medida, material e cor ao lado do produto: a IA lê a letra.</p></div>
+    <div class="col"><div class="n">2</div><h3>A IA estuda a concorrência</h3><p>Vê como os outros anunciam o mesmo produto e escreve um título e uma descrição melhores.</p></div>
+    <div class="col"><div class="n">3</div><h3>Anúncio pronto por plataforma</h3><p>Cada canal com o formato e os limites dele, pronto para copiar e colar.</p></div>
+  </div>
+</div></section>
 
-<section id="pacotes">
-  <h2>Os pacotes <span class="vagas">Turma 1: 10 vagas</span></h2>
-  <p class="sub">Pagamento único. Sem mensalidade durante os 12 meses do plano.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>Fundador</h3>
-      <div class="big">R$ 1.000 <span class="price"><small>uma vez</small></span></div>
+<section class="band" id="pacotes"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Os pacotes</span>
+    <h2>Pague uma vez. Use por 12 meses.</h2>
+    <p>Um pagamento só e nada de mensalidade no primeiro ano. Os 12 meses contam a partir do dia em que o seu acesso é ativado, não do dia do pagamento.</p>
+  </div>
+  <div class="pack">
+    <div class="p">
+      <div class="lab">Fundador</div>
+      <div class="price">R$ 1.000<small>pagamento único</small></div>
       <ul>
-        <li><b>Plano Texto por 12 meses</b>, até 80 anúncios por mês (R$ 69 por mês na tabela)</li>
-        <li><b>30% de desconto por 12 meses</b> nos planos de foto e vídeo, quando lançarem</li>
-        <li>Depois do primeiro ano, o Texto continua a <b>R$ 49 por mês, travado</b></li>
-        <li><b>Acesso antecipado</b> a toda função e plano novo</li>
-        <li>Grupo direto no WhatsApp com a equipe e voto no que construir primeiro</li>
+        <li><b>Anúncios prontos por 12 meses</b><small>Até 80 anúncios por mês (Plano Texto).</small></li>
+        <li><b>30% de desconto nos próximos planos</b><small>Nos planos de foto e vídeo, por 12 meses, quando eles forem lançados.</small></li>
+        <li><b>Depois do 1º ano, R$ 49 por mês</b><small>Preço fixo do Plano Texto para você.</small></li>
+        <li><b>Você usa primeiro</b><small>Toda função e plano novo chega para você antes do público.</small></li>
+        <li><b>Você ajuda a decidir</b><small>Grupo no WhatsApp com a equipe e voto no que construir primeiro.</small></li>
       </ul>
     </div>
-    <div class="card hl">
-      <h3>Fundador Plus</h3>
-      <div class="big">R$ 1.500 <span class="price"><small>uma vez</small></span></div>
+    <div class="p dk">
+      <div class="lab">Fundador Plus <span>inclui tudo do Fundador</span></div>
+      <div class="price">R$ 1.500<small>pagamento único</small></div>
       <ul>
-        <li><b>Tudo do Fundador</b></li>
-        <li><b>100 créditos de imagem por mês</b> nos primeiros 6 meses, a partir do lançamento das imagens</li>
-        <li><b>35% de desconto</b> por 12 meses nos planos de foto e vídeo</li>
-        <li><b>Sessão de 30 minutos</b> com a gente para montar seu primeiro lote de anúncios</li>
+        <li><b>Tudo do pacote Fundador</b></li>
+        <li><b>100 créditos de imagem por mês, por 6 meses</b><small>Contam a partir do lançamento das imagens.</small></li>
+        <li><b>35% de desconto nos próximos planos</b><small>Nos planos de foto e vídeo, por 12 meses.</small></li>
+        <li><b>Sessão de 30 minutos com a gente</b><small>Para montar o seu primeiro lote de anúncios.</small></li>
       </ul>
     </div>
   </div>
-  <p class="sub" style="margin-top:14px">Os 12 meses começam no dia em que o seu acesso for ativado, não no dia do pagamento.</p>
-</section>
+</div></section>
 
-<section id="datas">
-  <h2>Quando cada coisa chega</h2>
-  <div class="tw"><table>
-    <thead><tr><th>O quê</th><th>Quando</th></tr></thead>
-    <tbody>
-      <tr><td>Plano Texto (foto vira anúncio, até 80 por mês)</td><td>Até 15 de janeiro de 2027</td></tr>
-      <tr><td>Créditos de imagem (fundo, ambiente, modelo)</td><td>Até 28 de fevereiro de 2027</td></tr>
-      <tr><td>Vídeo curto e estoque central entre as plataformas</td><td>Planejados, sem data. Fundadores entram primeiro.</td></tr>
-    </tbody>
-  </table></div>
-</section>
+<section id="datas"><div class="wrap">
+  <div class="head">
+    <span class="eyebrow">Quando chega</span>
+    <h2>O que você recebe, e quando.</h2>
+  </div>
+  <ul class="tl">
+    <li><span class="d">Até 15 jan 2027</span><div><div class="w">Plano Texto no ar</div><div class="x">A foto vira anúncio, até 80 por mês.</div></div></li>
+    <li><span class="d">Até 28 fev 2027</span><div><div class="w">Créditos de imagem</div><div class="x">Fundo, ambiente e modelo para as suas fotos.</div></div></li>
+    <li><span class="d">Sem data</span><div><div class="w">Vídeo curto e estoque entre plataformas</div><div class="x">Estão no planejamento. Fundadores entram primeiro.</div></div></li>
+  </ul>
+</div></section>
 
-<section id="teste">
-  <h2>Quer ver antes de pagar?</h2>
-  <p class="sub">Fazemos <b>5 anúncios seus</b> como teste, uma vez por pessoa. Você compara com o que já tem no ar e decide.</p>
-</section>
+<section class="band" id="teste"><div class="wrap">
+  <div class="test">
+    <div class="big5" aria-hidden="true">5</div>
+    <div>
+      <span class="eyebrow">Teste antes de pagar</span>
+      <h2 style="margin:12px 0 16px">Veja 5 anúncios seus prontos antes de pagar.</h2>
+      <p class="mut" style="font-size:1.125rem;max-width:34rem">Uma vez por pessoa. Você compara com o que já tem no ar e decide se entra.</p>
+    </div>
+  </div>
+</div></section>
 
-<section id="duvidas">
-  <h2>Dúvidas</h2>
-  <details><summary>O que acontece se vocês não entregarem?</summary><div class="in">Se o plano de anúncios não estiver funcionando em até 45 dias depois de 15 de janeiro de 2027, devolvemos o valor total.</div></details>
-  <details><summary>Quando começam os meus 12 meses?</summary><div class="in">No dia em que o seu acesso for ativado. Se atrasarmos, você não perde tempo de uso.</div></details>
-  <details><summary>Vídeo e estoque estão incluídos?</summary><div class="in">Ainda não existem. Estão no planejamento. Quando lançarem, Fundadores têm acesso antecipado e o desconto de 30% ou 35% nos planos maiores.</div></details>
-  <details><summary>Por que só 10 vagas?</summary><div class="in">Para dar atenção de perto a cada Fundador e ajustar o produto com o uso de vocês. Quando a Turma 1 fechar, uma próxima turma pode abrir mais tarde, em outras condições.</div></details>
-</section>
+<section id="duvidas"><div class="wrap">
+  <div class="head"><span class="eyebrow">Dúvidas</span><h2 style="margin-top:12px">O que você pode estar pensando.</h2></div>
+  <div class="faq">
+    <details><summary>O que acontece se vocês não entregarem?</summary><div class="in">Se o plano de anúncios não estiver funcionando em até 45 dias depois de 15 de janeiro de 2027, devolvemos o valor total.</div></details>
+    <details><summary>Quando começam os meus 12 meses?</summary><div class="in">No dia em que o seu acesso for ativado. Se atrasarmos, você não perde tempo de uso.</div></details>
+    <details><summary>Vídeo e estoque estão incluídos?</summary><div class="in">Ainda não existem. Estão no planejamento. Quando lançarem, Fundadores têm acesso antecipado e o desconto de 30% ou 35% nos planos maiores.</div></details>
+    <details><summary>Por que só 10 vagas?</summary><div class="in">Para dar atenção de perto a cada Fundador e ajustar o produto com o uso de vocês. Quando a Turma 1 fechar, uma próxima turma pode abrir mais tarde, em outras condições.</div></details>
+  </div>
+</div></section>
 
-<section id="reservar">
-  <h2>Como reservar sua vaga</h2>
-  <p class="sub">Responda a mensagem em que você recebeu este link, dizendo qual pacote quer (Fundador ou Fundador Plus). Quem mandou este link guarda a sua vaga e combina o pagamento com você.</p>
-  <p class="sub">Quer ver antes? Peça na mesma conversa os <b>5 anúncios de teste</b>.</p>
-  <p class="vagas">Turma 1: 10 vagas, e acabou</p>
-</section>
+<div class="wrap"><section class="res" id="reservar" style="padding:48px 24px">
+  <span class="eyebrow">Sua vaga</span>
+  <h2>Quer entrar? É só responder.</h2>
+  <p><b>Responda a mensagem em que você recebeu este link</b> com “quero Fundador” ou “quero Fundador Plus”. Quem te mandou o link guarda a sua vaga e combina o pagamento com você.</p>
+  <p>Prefere ver antes? Responda “quero o teste” e fazemos 5 anúncios seus. É um teste por pessoa.</p>
+  <span class="big">Turma 1: 10 vagas. Quando acabarem, esta turma fecha.</span>
+</section></div>
 
-<footer><div class="wrap">Agrega · Turma 1 de Fundadores · valores e prazos sujeitos às condições do contrato.</div></footer>
+<footer><div class="wrap">Agrega · Turma 1 de Fundadores</div></footer>
 </body>
 </html>
